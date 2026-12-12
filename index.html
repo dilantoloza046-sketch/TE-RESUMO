@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080b0a">
+  <meta name="description" content="TE RESUMO: las mejores jugadas del fútbol.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>TE RESUMO</title>
+  <style>
+    :root{--bg:#080b0a;--panel:#171d1a;--panel2:#222b25;--green:#39e600;--muted:#aab5ae}
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:#fff;font-family:Arial,Helvetica,sans-serif}
+    header{position:sticky;top:0;z-index:5;background:#080b0af2;border-bottom:1px solid #253027;padding:14px 16px;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;gap:10px;align-items:center}.ball{width:42px;height:42px;border-radius:50%;background:var(--green);color:#000;display:grid;place-items:center;font-size:23px}
+    h1{font-size:21px;margin:0;font-weight:900;letter-spacing:.5px}.tag{font-size:8px;color:var(--muted);letter-spacing:1px;margin-top:3px}
+    main{max-width:720px;margin:auto;padding:16px 16px 92px}.muted{color:var(--muted)}.welcome{font-size:22px;font-weight:800;margin:5px 0}
+    .chips{display:flex;gap:7px;overflow:auto;padding:12px 0}.chip{border:1px solid #39443c;background:var(--panel);color:white;border-radius:22px;padding:9px 14px;white-space:nowrap;font-weight:700}
+    .chip.active{background:var(--green);color:#000;border-color:var(--green)}
+    .hero,.card,.panel{background:var(--panel);border-radius:17px;padding:14px;margin:10px 0}
+    .hero-art,.thumb{background:linear-gradient(135deg,#1c3924,#26352b 55%,#101713);border-radius:12px;display:grid;place-items:center;color:var(--green)}
+    .hero-art{height:145px;font-size:54px;margin:10px 0}.thumb{height:130px;font-size:44px}
+    .eyebrow{color:var(--green);font-size:11px;font-weight:900}.hero h2{font-size:19px;margin:8px 0}.section{font-size:19px;margin:20px 0 8px}
+    .card h3{font-size:16px;margin:10px 0 4px}.card p{font-size:12px;color:var(--muted);margin:0 0 8px}
+    button,.btn{cursor:pointer;border:0;border-radius:12px;padding:11px 14px;font-weight:800;background:var(--green);color:#071006}
+    .actions{display:flex;gap:8px}.actions button{background:var(--panel2);color:#fff}.actions button.on{color:var(--green);outline:1px solid var(--green)}
+    input,select{width:100%;background:#111713;color:#fff;border:1px solid #39443c;border-radius:12px;padding:13px;font-size:15px;margin:7px 0}
+    nav{position:fixed;bottom:0;left:0;right:0;z-index:6;background:#171d1a;border-top:1px solid #344037;display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+    nav button{background:transparent;color:var(--muted);padding:7px 10px;font-size:11px}nav button.active{color:var(--green)}
+    nav span{display:block;font-size:20px;margin-bottom:3px}
+    .hidden{display:none!important}.notice{font-size:12px;color:var(--muted);line-height:1.5}.video-preview{width:100%;max-height:260px;border-radius:12px;background:#000;margin-top:8px}
+    .profile-icon{width:86px;height:86px;border-radius:50%;background:var(--green);color:#000;display:grid;place-items:center;font-size:42px;margin:20px auto}
+    .stats{display:flex;justify-content:space-around;text-align:center;margin:22px 0}.stats b{display:block;color:var(--green);font-size:22px}
+  </style>
+</head>
+<body>
+<header><div class="brand"><div class="ball">⚽</div><div><h1>TE RESUMO</h1><div class="tag">EL FÚTBOL EN SU MEJOR VERSIÓN</div></div></div><div>●</div></header>
+<main>
+  <section id="home">
+    <div class="welcome">¡Bienvenido a TE RESUMO!</div><div class="muted">Las jugadas que merecen volver a verse.</div>
+    <div class="chips" id="filters"></div>
+    <div class="hero"><div class="eyebrow">DESTACADO</div><div class="hero-art">⚽</div><h2>Las mejores jugadas del fútbol</h2><div class="muted">Descubrí goles, atajadas y regates increíbles.</div></div>
+    <h2 class="section">Últimos resúmenes</h2><div id="feed"></div>
+    <p class="notice">Los videos iniciales son ejemplos de diseño. No son grabaciones reales.</p>
+  </section>
+  <section id="search" class="hidden">
+    <h2>Buscar videos</h2><input id="query" placeholder="Buscar goles, atajadas, equipos..."><div id="results"></div>
+  </section>
+  <section id="upload" class="hidden">
+    <h2>Publicar un video</h2><p class="muted">Elegí un video de tu galería y prepará tu publicación.</p>
+    <div class="panel"><label for="file">Seleccionar video del celular</label><input id="file" type="file" accept="video/*"><video id="preview" class="video-preview hidden" controls></video>
+    <input id="title" placeholder="Título del video">
+    <select id="category"><option>Goles</option><option>Atajadas</option><option>Regates</option><option>Jugadas</option></select>
+    <button id="saveDraft" style="width:100%">Guardar borrador en este dispositivo</button>
+    <p class="notice" id="uploadNote">Importante: esta versión guarda una vista previa local. Para que todos puedan ver los videos hay que conectar cuentas y almacenamiento en internet.</p></div>
+  </section>
+  <section id="profile" class="hidden">
+    <h2 style="text-align:center">Mi perfil</h2><div class="profile-icon">⚽</div><h2 style="text-align:center">Usuario de TE RESUMO</h2>
+    <div class="stats"><div><b id="likesCount">0</b>Me gusta</div><div><b id="savedCount">0</b>Guardados</div><div><b id="draftCount">0</b>Borradores</div></div>
+    <p class="notice">En próximas versiones agregaremos registro, perfiles públicos, seguidores y comentarios.</p>
+  </section>
+</main>
+<nav>
+  <button data-tab="home" class="active"><span>⌂</span>Inicio</button>
+  <button data-tab="search"><span>⌕</span>Buscar</button>
+  <button data-tab="upload"><span>＋</span>Publicar</button>
+  <button data-tab="profile"><span>◉</span>Perfil</button>
+</nav>
+<script>
+const clips=[
+ {title:"Goles para volver a ver",cat:"Goles",desc:"Grandes definiciones del fútbol."},
+ {title:"Atajadas espectaculares",cat:"Atajadas",desc:"Los arqueros también son protagonistas."},
+ {title:"Regates increíbles",cat:"Regates",desc:"Habilidad y talento en la cancha."},
+ {title:"Jugadas de otro planeta",cat:"Jugadas",desc:"Momentos destacados del fútbol."}
+];
+let active="Todos",likes=new Set(),saved=new Set(),drafts=0,chosen=null;
+const $=id=>document.getElementById(id);
+function card(v){return `<article class="card"><div class="thumb">⚽</div><h3>${v.title}</h3><p>${v.desc} · ${v.cat}</p><div class="actions"><button data-like="${v.title}" class="${likes.has(v.title)?'on':''}">👍 Me gusta</button><button data-save="${v.title}" class="${saved.has(v.title)?'on':''}">▣ Guardar</button></div></article>`}
+function renderFeed(){const list=clips.filter(v=>active==="Todos"||v.cat===active);$("feed").innerHTML=list.map(card).join("");bindActions();$("filters").innerHTML=["Todos","Goles","Atajadas","Regates","Jugadas"].map(c=>`<button class="chip ${active===c?'active':''}" data-filter="${c}">${c}</button>`).join("");document.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>{active=b.dataset.filter;renderFeed()})}
+function bindActions(){document.querySelectorAll("[data-like]").forEach(b=>b.onclick=()=>{let k=b.dataset.like;likes.has(k)?likes.delete(k):likes.add(k);renderFeed();updateProfile()});document.querySelectorAll("[data-save]").forEach(b=>b.onclick=()=>{let k=b.dataset.save;saved.has(k)?saved.delete(k):saved.add(k);renderFeed();updateProfile()})}
+function updateProfile(){$("likesCount").textContent=likes.size;$("savedCount").textContent=saved.size;$("draftCount").textContent=drafts}
+function showTab(tab){document.querySelectorAll("main section").forEach(s=>s.classList.toggle("hidden",s.id!==tab));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+$("query").oninput=()=>{$("results").innerHTML=clips.filter(v=>(v.title+" "+v.cat).toLowerCase().includes($("query").value.toLowerCase())).map(card).join("");bindActions()};
+$("file").onchange=e=>{const f=e.target.files[0];if(!f)return;chosen=f;$("preview").src=URL.createObjectURL(f);$("preview").classList.remove("hidden")};
+$("saveDraft").onclick=()=>{if(!chosen){$("uploadNote").textContent="Primero seleccioná un video de tu galería.";return}if(!$("title").value.trim()){$("uploadNote").textContent="Escribí un título para el video.";return}drafts++;updateProfile();$("uploadNote").textContent="Borrador preparado en esta sesión. Todavía no se publicó en internet."};
+renderFeed();updateProfile();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js");
+</script>
+</body></html>
